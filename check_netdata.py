@@ -1,8 +1,3 @@
-'''
-与えたネットワークデータが分析に適した形であるかを確かめる
-入力: 第1引数 ネットワークデータ名(.gt形式)
-'''
-
 import graph_tool.all as gt
 import sys
 
@@ -13,13 +8,21 @@ try:
     # 入力されたネットワークの基本的な情報を表示
     N = g.num_vertices()
     M = g.num_edges()
-    print(f"ノード数: {int(N)}, リンク数: {int(M)}")
+    print(f"ノード数: {int(N)}, リンク数: {int(M)}\n")
+    
     if g.is_directed():
-        print("このネットワークは有向グラフです")
+        print("このネットワークは有向グラフです\n")
     else:
-        print("このネットワークは無向グラフです")
+        print("このネットワークは無向グラフです\n")
+    
+    print("プロパティマップ一覧:")
+    g.list_properties()
+    
+    print("\nフィルタ一覧:")
+    g.get_filter_state()
     
     # ネットワークを描画(広がって見えるように)
+    print("\nネットワークを描画中...\n")
     gt.graph_draw(g,
                   pos = gt.sfdp_layout(g, cooling_step = 0.95, epsilon = 1e-2),
                   output_size = (1000, 1000))
@@ -38,7 +41,7 @@ try:
     # 入力データと異なるネットワークになった場合は描画＆ファイルに保存
     M_new = g.num_edges()
     if N != N_lc or M != M_new:
-        print("整形したネットワークを表示します")
+        print("ネットワークを分析に適した形に整形しました")
         print(f"ノード数: {int(N_lc)}, リンク数: {int(M_new)}")
         gt.graph_draw(g,
                       pos = gt.sfdp_layout(g, cooling_step = 0.95, epsilon = 1e-2),
